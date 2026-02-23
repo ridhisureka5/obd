@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/speedText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Speed: --"
+        android:textSize="22sp"
+        android:padding="12dp"/>
+
+    <TextView
+        android:id="@+id/rpmText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="RPM: --"
+        android:textSize="22sp"
+        android:padding="12dp"/>
+
+    <TextView
+        android:id="@+id/tempText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Engine Temp: --"
+        android:textSize="22sp"
+        android:padding="12dp"/>
+
+</LinearLayout>

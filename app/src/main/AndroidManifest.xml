@@ -37,6 +37,7 @@
 
         <!-- ADD THIS HERE -->
         <activity android:name=".ObdDataActivity"/>
+        <activity android:name=".VehicleHealthActivity"/>
 
     </application>
 

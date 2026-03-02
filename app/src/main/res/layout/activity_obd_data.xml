@@ -1,33 +1,163 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp">
+    android:background="@drawable/gradient_bg">
 
-    <TextView
-        android:id="@+id/speedText"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Speed: --"
-        android:textSize="22sp"
-        android:padding="12dp"/>
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <TextView
-        android:id="@+id/rpmText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="RPM: --"
-        android:textSize="22sp"
-        android:padding="12dp"/>
+        <!-- Car Logo -->
+        <ImageView
+            android:id="@+id/carLogo"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_launcher_foreground" />
 
-    <TextView
-        android:id="@+id/tempText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Engine Temp: --"
-        android:textSize="22sp"
-        android:padding="12dp"/>
+        <!-- Connection Status -->
+        <TextView
+            android:id="@+id/connectionStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="● Connected"
+            android:textColor="#00FF00"
+            android:textSize="16sp"
+            android:layout_gravity="center"
+            android:padding="8dp" />
 
-</LinearLayout>
+        <!-- SPEED -->
+        <ProgressBar
+            android:id="@+id/speedGauge"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:max="240"
+            android:progressTint="#00FFFF" />
+
+        <TextView
+            android:id="@+id/speedText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Speed: -- km/h"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:layout_gravity="center" />
+
+        <!-- RPM -->
+        <ProgressBar
+            android:id="@+id/rpmGauge"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:max="8000"
+            android:progressTint="#FF00FF" />
+
+        <TextView
+            android:id="@+id/rpmText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RPM: --"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:layout_gravity="center" />
+
+        <!-- COOLANT TEMP -->
+        <TextView
+            android:id="@+id/tempText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Coolant Temp: -- °C"
+            android:textSize="18sp"
+            android:textColor="#00FFAA"
+            android:padding="8dp" />
+
+        <!-- EXTRA PARAMETERS -->
+
+        <TextView
+            android:id="@+id/throttleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Throttle: -- %"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:padding="6dp" />
+
+        <TextView
+            android:id="@+id/engineLoadText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Engine Load: -- %"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:padding="6dp" />
+
+        <TextView
+            android:id="@+id/intakeTempText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Intake Temp: -- °C"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:padding="6dp" />
+
+
+
+        <TextView
+            android:id="@+id/voltageText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Battery: -- V"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:padding="6dp" />
+
+
+
+        <TextView
+            android:id="@+id/mapText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MAP: -- kPa"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:padding="6dp" />
+
+        <TextView
+            android:id="@+id/timingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Timing Advance: --°"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:padding="6dp" />
+
+        <!-- CHECK ENGINE -->
+        <TextView
+            android:id="@+id/checkEngine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CHECK ENGINE"
+            android:textColor="#FF0000"
+            android:visibility="gone"
+            android:textSize="18sp"
+            android:padding="8dp" />
+
+        <!-- SPEED GRAPH -->
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/speedChart"
+            android:layout_width="match_parent"
+            android:layout_height="300dp" />
+        <Button
+            android:id="@+id/healthBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="View Vehicle Health"
+            android:layout_marginTop="20dp"
+            android:layout_margin="16dp"/>
+
+    </LinearLayout>
+</ScrollView>
